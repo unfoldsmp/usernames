@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Username Generator</title>
+
+<style>
+body{
+    background:#111;
+    color:white;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.box{
+    background:#1b1b1b;
+    padding:30px;
+    border-radius:15px;
+    width:500px;
+    text-align:center;
+    box-shadow:0 0 20px #000;
+}
+
+button{
+    padding:12px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin-top:15px;
+}
+
+input{
+    width:60px;
+    text-align:center;
+    font-size:18px;
+    padding:5px;
+}
+
+#name{
+    font-size:38px;
+    margin:25px 0;
+    color:#4ade80;
+    word-break:break-all;
+}
+
+small{
+    color:#888;
+}
+</style>
+
+</head>
+<body>
+
+<div class="box">
+
+<h1>Username Generator</h1>
+
+<p>Length (3-10)</p>
+
+<input type="number" id="length" min="3" max="10" value="5">
+
+<br>
+
+<button onclick="generate()">Generate</button>
+
+<div id="name"></div>
+
+<button onclick="copyName()">Copy</button>
+
+<p><small>Random usernames only. Availability must be checked manually.</small></p>
+
+</div>
+
+<script>
+
+const chars="abcdefghijklmnopqrstuvwxyz0123456789_.";
+
+function generate(){
+
+let len=parseInt(document.getElementById("length").value);
+
+if(len<3) len=3;
+if(len>10) len=10;
+
+let username="";
+
+for(let i=0;i<len;i++){
+username+=chars[Math.floor(Math.random()*chars.length)];
+}
+
+document.getElementById("name").innerText=username;
+
+}
+
+function copyName(){
+navigator.clipboard.writeText(document.getElementById("name").innerText);
+alert("Copied!");
+}
+
+generate();
+
+</script>
+
+</body>
+</html>
